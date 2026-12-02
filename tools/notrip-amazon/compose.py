@@ -280,7 +280,7 @@ def colours():
 # Standard uses the doodle (1 sleeve, 2 clips), Large the golden (2 sleeves, 3 clips), so the
 # picture matches what each listing sells. Built by tools/notrip-v51/ba_main.py.
 # Since 2026-12-01 (owner: "the product is too small"): before stacked over after, cropped to
-# the action zone, Standard sleeve 10% longer and grounded, teal the darker G2 - see ba_main.py.
+# the action zone, Standard sleeve 10% longer and grounded, teal the dark green E3 (12-02) - see ba_main.py.
 BA = HERE.parent / 'notrip-v51' / 'build'
 
 
