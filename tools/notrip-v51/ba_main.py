@@ -11,7 +11,8 @@ side-by-side whole-dog layout and still the only colour in the frame.
             recoloured here per colour. Standard only: sleeve 10% longer with its tip resting on
             the floor (sleeve_edit.lengthen, owner 2026-12-01); Large keeps its length (owner).
     Colour  median Lab of each colour's swatch render (build/swatch/<colour>.png, as
-            recolour_main.py), except teal = the darker green G2 the owner picked 2026-12-01.
+            recolour_main.py), except teal = the darker green G2 the owner picked 2026-12-01 and
+            green = E3, between dark green and teal (owner 2026-12-02: the swatch green was "too bright").
             Only the sleeve is recoloured: recolour_main.py's orange "clip" band also caught warm
             fur and left dots of the sleeve colour in the fur of every MAIN it fed.
     Plain   black-plain = black with the clip name painted out (sleeve_edit.delabel), for the
@@ -47,6 +48,9 @@ CODES = 'BLK WHT GRY RED ORG YEL GRN TEL BLU PUR PNK'.split()
 PURPLE = (175, 225)                      # PIL hue band of the masters' sleeve
 G2 = np.array([37.0, -34.0, 1.0])        # teal target; partly outside sRGB, so it lands on
 G2_RESULT = np.array([37.8, -29.4, 1.9])  # the approved sleeve median (#016555) - check against this
+E3 = np.array([39.0, -36.0, 11.0])        # green target (owner pick 2026-12-02, of E1-E5);
+E3_RESULT = np.array([39.2, -35.1, 11.2])  # lands on this sleeve median (#006A49)
+RESULT = {'teal': (G2_RESULT, 'approved G2'), 'green': (E3_RESULT, 'approved E3')}
 
 # Colour MAINs shown with plain clips (name painted out): Amazon search-suppressed KP-NT-L-GRN on
 # 2026-12-02 (18027 / 100581, "main image has text, logo, graphic or watermark") an hour after the
@@ -88,6 +92,8 @@ def clean_specks(rgb):
 def target(name):
     if name == 'teal':
         return G2
+    if name == 'green':
+        return E3
     import compose as C
     sw = Image.open(HERE / 'build' / 'swatch' / f'{name}.png').convert('RGB')
     m = ndimage.binary_erosion(np.asarray(C.cutout(sw)) > 200, iterations=6)
@@ -158,7 +164,7 @@ def build(size):
         a = np.asarray(im)
         edge_ok = bool((np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]) == 255).all())
         im.save(HERE / 'build' / f'ba-main-{size}-{name}.png')
-        ref, what = (G2_RESULT, 'approved G2') if name == 'teal' else (tgt, 'target')
+        ref, what = RESULT.get(name.replace('-plain', ''), (tgt, 'target'))
         print(f'  {name:11s} sleeve Lab {np.round(med, 1)}  dE76 {np.linalg.norm(med - ref):4.1f} vs {what}'
               f'  edges white {edge_ok}')
 
