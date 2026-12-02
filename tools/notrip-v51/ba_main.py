@@ -1,156 +1,186 @@
-"""Draft: a before/after Amazon MAIN made locally (no image API).
+"""The before/after Amazon MAIN for every No-Trip SKU, made locally (no image API).
 
-BEFORE = the key BEFORE doodle (leash pooled round the paws) on white and grey
-(ai/main-before-master-1.png, one Gemini 2.1 edit - a rembg cut-out off the grass left a fringe). AFTER = the white-background in-use MAIN for that colour. Both inset on a pure
-white 2000 x 2000 canvas, no text: the coloured sleeve is the only colour, so the eye reads
-left-to-right as problem -> fix without labels. Same inset-on-white recipe the Shirt Tucker
-composite MAIN cleared Amazon with.
+Layout (owner, 2026-12-01 - "the product is too small"): BEFORE stacked over AFTER, each panel
+cropped to the action zone (face, front legs, sleeve, leash) on a pure-white 2000 x 2000 canvas,
+a thin grey rule between them, no text. The sleeve is ~2x the size it had in the old
+side-by-side whole-dog layout and still the only colour in the frame.
 
-Tails and leash (owner, 2026-11-06): the composed picture then gets patches/ba-main-<size>-tails.png
-laid over it - the BEFORE dog's tail hangs low (sad), the AFTER dog's is raised mid-wag (happy),
-the BEFORE leash is a short slack across the paws instead of the big floor loop, and it is cut at
-the centre line rather than running off the top. Each patch is one approved Gemini 2.1 edit
-registered onto this script's own output, so it only lines up while compose() stays as it is: if
-you change the layout, remake the patch. Its alpha never covers a sleeve pixel, so every colour
-keeps the sleeve exactly as recolour_main.py made it.
+    BEFORE  ai/main-before-master-1.png (doodle) / main-before-large-1.png (golden): the leash
+            pooled round the paws. Local working files (gitignored), one Gemini 2.1 edit each.
+    AFTER   tools/notrip-amazon/in-use/main-in-use-master.jpg / -large-master.jpg (purple),
+            recoloured here per colour. Standard only: sleeve 10% longer with its tip resting on
+            the floor (sleeve_edit.lengthen, owner 2026-12-01); Large keeps its length (owner).
+    Colour  median Lab of each colour's swatch render (build/swatch/<colour>.png, as
+            recolour_main.py), except teal = the darker green G2 the owner picked 2026-12-01.
+            Only the sleeve is recoloured: recolour_main.py's orange "clip" band also caught warm
+            fur and left dots of the sleeve colour in the fur of every MAIN it fed.
+    Plain   black-plain = black with the clip name painted out (sleeve_edit.delabel), for the
+            no-name Black listings; BKP keeps the example name.
 
-    py -3 tools/notrip-v51/ba_main.py <standard|large>   -> build/ba-main-<size>-<colour>.png (all 11)
+Replaces the 2026-11-05/06 side-by-side layout, its tip_contact.py grounding and the
+patches/ba-main-*-tails.png overlays (registered on that layout; the crop now cuts the backs).
+
+    py -3 -I tools/notrip-v51/ba_main.py [standard|large ...]   -> build/ba-main-<size>-<colour>.png
+    py -3 -I tools/notrip-v51/ba_main.py --install               -> the MAIN jpgs in src/.../amazon/
 """
 import pathlib
 import sys
 
+import cv2
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageCms, ImageDraw
+from scipy import ndimage
+from skimage import color
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-NOTRIP = pathlib.Path.home() / 'OneDrive' / 'Attachments' / 'Documents' / '1. Kinor Partners' / 'Clients & Products' / '8. NoTrip Sleeve'
-S, M = 2000, 70          # canvas, outer margin
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO / 'tools' / 'notrip-amazon'))
+import sleeve_edit as SE  # noqa: E402
 
-
-def lift(im):
-    """A subject already on pure white, given an alpha from how far each pixel is from white.
-    Only the largest connected subject is kept, so a stray (a walker's trouser leg the edit
-    left at the frame edge) does not come along."""
-    from scipy import ndimage
-    im = im.convert('RGB')
-    a = np.clip((255 - np.asarray(im.convert('L')).astype(int)) * 6, 0, 255).astype(np.uint8)
-    lab_, n = ndimage.label(a > 40)
-    if n > 1:
-        sizes = ndimage.sum(np.ones_like(a), lab_, range(1, n + 1))
-        keep = ndimage.binary_dilation(lab_ == 1 + sizes.argmax(), iterations=3)
-        a = np.where(keep, a, 0).astype(np.uint8)
-    a = Image.fromarray(a).filter(ImageFilter.GaussianBlur(1))
-    im = im.copy()
-    im.putalpha(a)
-    return im.crop(a.getbbox())
-
-
-def main():
-    size = sys.argv[1] if len(sys.argv) > 1 else 'standard'
-    before_master = 'main-before-master-1.png' if size == 'standard' else 'main-before-large-1.png'
-    before = lift(Image.open(HERE / 'ai' / before_master))
-    for colour in COLOURS:
-        after = Image.open(REPO / 'tools' / 'notrip-amazon' / 'in-use' / f'main-in-use-{size}-{colour}.jpg')
-        if size == 'standard':
-            # its AI shadow sat ~70 px below the tip, so the sleeve hovered (owner, 2026-11-05)
-            from tip_contact import ground_tip
-            ref = Image.open(REPO / 'tools' / 'notrip-amazon' / 'in-use' / f'main-in-use-{size}-blue.jpg')
-            after = ground_tip(after, ref)
-        after = lift(after)
-        out = HERE / 'build' / f'ba-main-{size}-{colour}.png'
-        compose(before, after, out)
-        tails(out, size)
-
-
-def tails(out, size):
-    """Lay the sad/happy tail + short-leash patch over a composed MAIN (see the docstring)."""
-    patch = Image.open(HERE / 'patches' / f'ba-main-{size}-tails.png').convert('RGBA')
-    im = Image.open(out).convert('RGBA')
-    assert im.size == patch.size, f'{out.name}: patch is {patch.size}, picture {im.size} - remake the patch'
-    Image.alpha_composite(im, patch).convert('RGB').save(out)
-
-
+S = 2000
+INUSE = REPO / 'tools' / 'notrip-amazon' / 'in-use'
+AMAZON = REPO / 'src' / 'assets' / 'img' / 'notrip-leash' / 'amazon'
 COLOURS = 'black white grey red orange yellow green teal blue purple pink'.split()
+PURPLE = (175, 225)                      # PIL hue band of the masters' sleeve
+G2 = np.array([37.0, -34.0, 1.0])        # teal target; partly outside sRGB, so it lands on
+G2_RESULT = np.array([37.8, -29.4, 1.9])  # the approved sleeve median (#016555) - check against this
+
+SIZES = {
+    #            master                        before                     longer  crop
+    'standard': ('main-in-use-master.jpg', 'main-before-master-1.png', True, dict(bottom=1745, x0=100)),
+    'large': ('main-in-use-large-master.jpg', 'main-before-large-1.png', False, dict(bottom=1765, x0=40)),
+}
 
 
-def dog_rows(part):
-    """Top and bottom row of the dog: rows where the subject is wider than a leash strip."""
-    a = np.asarray(part.getchannel('A')) > 60
-    wide = np.nonzero(a.sum(1) > 0.18 * part.width)[0]
-    return wide.min(), wide.max()
+def part_masks(rgb):
+    """sleeve: the largest purple part (clips included); fringe: the low-chroma purple edge it
+    leaves on the background; specks: small saturated purple dots away from it."""
+    hsv = np.asarray(Image.fromarray(rgb).convert('HSV')).astype(int)
+    H, Sat, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    band = (H >= PURPLE[0]) & (H <= PURPLE[1])
+    core = ndimage.binary_opening(band & (Sat >= 60) & (V >= 40), iterations=2)
+    lab_, n = ndimage.label(core)
+    sizes = ndimage.sum(core, lab_, range(1, n + 1))
+    sleeve = ndimage.binary_closing(lab_ == 1 + sizes.argmax(), iterations=3)
+    fringe = (ndimage.binary_dilation(sleeve, iterations=6) & ~sleeve
+              & (H >= 160) & (H <= 235) & (Sat >= 20))
+    cand = band & (Sat >= 45) & (V >= 40) & ~ndimage.binary_dilation(sleeve, iterations=4)
+    lab_, n = ndimage.label(cand)
+    small = ndimage.sum(cand, lab_, range(1, n + 1)) <= 80 if n else np.array([], bool)
+    specks = ndimage.binary_dilation(np.isin(lab_, 1 + np.flatnonzero(small)) & cand, iterations=1) & band & (Sat >= 25)
+    return sleeve, fringe, specks
 
 
-def extend_leash(p, up, K=36):
-    """Carry the leash strip at the top of p straight on upward by `up` px, so it leaves the
-    frame instead of ending in mid-air: repeat its top band of webbing along its own slope."""
-    if up <= 0:
-        return p
-    from scipy import ndimage
-    r0 = 10                                          # skip the ragged cut edge
-    p = p.crop((0, r0, p.width, p.height))
-    up += r0
-    A = np.asarray(p.getchannel('A')) > 60
-    lab, n = ndimage.label(A[:K])
-    # the leash is the right-most shape in the band (the dog's head can reach it on the left)
-    lid = max(range(1, n + 1), key=lambda k: np.nonzero(lab == k)[1].mean())
-    keep = lab == lid
-    cx = lambda r: np.nonzero(keep[r])[0].mean()
-    slope = (cx(0) - cx(K - 1)) / (K - 1)            # px right per px up
-    band = p.crop((0, 0, p.width, K))
-    ba = np.asarray(band).copy()
-    ba[..., 3] = np.where(keep, ba[..., 3], 0)
-    band = Image.fromarray(ba)
-    n = int(np.ceil(up / K)) + 1
-    grow = max(0, int(np.ceil(slope * K * n)) + 2)
-    out = Image.new('RGBA', (p.width + grow, p.height + up), (0, 0, 0, 0))
-    out.paste(p, (0, up), p)
-    for i in range(1, n + 1):
-        # behind what is already there, so seams fall under the band below
-        layer = Image.new('RGBA', out.size, (0, 0, 0, 0))
-        layer.paste(band, (round(slope * K * i), up - K * i + 1))
-        out = Image.alpha_composite(layer, out)
-    return out
+def clean_specks(rgb):
+    specks = part_masks(rgb)[2]
+    hole = (ndimage.binary_dilation(specks, iterations=2) * 255).astype(np.uint8)
+    return cv2.inpaint(rgb[..., ::-1].copy(), hole, 4, cv2.INPAINT_TELEA)[..., ::-1]
 
 
-def compose(before, after, out):
-    """Both dogs at the SAME height, as big as the half-width allows; the leash running up
-    past the dog is allowed to leave the top of the frame (owner, 2026-11-05)."""
-    canvas = Image.new('RGB', (S, S), (255, 255, 255))
-    m, gap, head = 40, 30, 0.14          # side margin, gap, leash kept above the dog (x dog height)
-    parts = []
-    for part in (before, after):
-        t, b = dog_rows(part)
-        dh = b - t
-        # cut the leash a little above the dog: it then runs off the top of the frame
-        part = part.crop((0, max(0, round(t - head * dh)), part.width, part.height))
-        part = part.crop(part.getchannel('A').getbbox())     # re-tighten (the leash's far end is gone)
-        t2, b2 = dog_rows(part)
-        parts.append((part, t2, b2))
-    # each panel is as wide as its dog + the low leash (rows below mid-dog); the leash rising
-    # above that is free to cross the open sky between the dogs and leave the frame
-    def foot(p, t, b):
-        a = np.asarray(p.getchannel('A'))[round(t + 0.45 * (b - t)):] > 60
-        return np.nonzero(a.any(0))[0].max() + 1
-    feet = [foot(*q) for q in parts]
-    ratio = sum(f / (b - t) for f, (p, t, b) in zip(feet, parts))
-    H = (S - 2 * m - gap) / ratio
-    H = min(H, 0.62 * S)
-    sc = [H / (b - t) for p, t, b in parts]
-    widths = [round(f * s) for f, s in zip(feet, sc)]
-    x = (S - sum(widths) - gap) // 2
-    # centre the dogs (top of dog to paws) in the frame; the leash is then carried up to the edge
-    for (part, t, b), s, w in zip(parts, sc, widths):
-        p = part.resize((round(part.width * s), round(part.height * s)), Image.LANCZOS)
-        y = round(0.56 * S - H / 2 - t * s)
-        p = extend_leash(p, y)
-        canvas.paste(p, (x, y - (p.height - round(part.height * s))), p)
-        x += w + gap
-    A = np.asarray(canvas)
-    edge = np.concatenate([A[0], A[-1], A[:, 0], A[:, -1]])
-    canvas.save(out)
-    print(out.name, 'edge pixels all white:', bool((edge == 255).all()))
+def target(name):
+    if name == 'teal':
+        return G2
+    import compose as C
+    sw = Image.open(HERE / 'build' / 'swatch' / f'{name}.png').convert('RGB')
+    m = ndimage.binary_erosion(np.asarray(C.cutout(sw)) > 200, iterations=6)
+    return np.median(color.rgb2lab(np.asarray(sw).astype(float) / 255)[m], axis=0)
+
+
+def recolour(rgb, tgt):
+    """recolour_main.py's Lab shift (shading kept, lettering legible), on the sleeve + its fringe."""
+    sleeve, fringe, _ = part_masks(rgb)
+    base = rgb.astype(float) / 255
+    L = color.rgb2lab(base)
+    out = L.copy()
+    src = np.median(L[sleeve], axis=0)
+    gain = 0.9 if 25 < tgt[0] < 80 else 1.1
+    part = sleeve | fringe
+    out[part, 0] = np.clip(tgt[0] + (L[part, 0] - src[0]) * gain, 0, 100)
+    resid = np.where(fringe[part], 0.0, 0.15)[:, None]
+    out[part, 1:] = tgt[1:] + (L[part, 1:] - src[1:]) * resid
+    new = np.clip(color.lab2rgb(out), 0, 1)
+    a = np.maximum(ndimage.gaussian_filter(part.astype(float), 1.2), part)[..., None]
+    res = ((base * (1 - a) + new * a) * 255).round().astype(np.uint8)
+    return res, np.median(color.rgb2lab(res.astype(float) / 255)[sleeve], axis=0)
+
+
+def whiten(im, lo=200, hi=246):
+    """Edge-connected light background to exactly 255 without a contour: lo..hi is stretched
+    to lo..255 (identity at lo, so soft floor shadows fade out). Seeded from the left, right
+    and bottom edges only (the scenes crop the dog at the top)."""
+    a = np.asarray(im).astype(np.float32)
+    near = (a.min(2) >= lo) & ((a.max(2) - a.min(2)) < 14)
+    lab_, _ = ndimage.label(near)
+    seeds = np.unique(np.concatenate([lab_[:, 0], lab_[:, -1], lab_[-1]]))
+    bg = np.isin(lab_, seeds[seeds > 0])
+    lifted = np.clip(lo + (a - lo) * (255 - lo) / (hi - lo), 0, 255)
+    return Image.fromarray(np.where(bg[..., None], lifted, a).round().astype(np.uint8))
+
+
+def stack(after, before, bottom, x0):
+    """BEFORE over AFTER, both cut to the same action-zone box (the two scenes share framing)."""
+    m, gap = 60, 24
+    pw, ph = S - 2 * m, (S - 2 * m - gap) // 2
+    cw = 1800
+    ch = round(cw * ph / pw)
+    box = (x0, bottom - ch, x0 + cw, bottom)
+    c = Image.new('RGB', (S, S), 'white')
+    c.paste(before.crop(box).resize((pw, ph), Image.LANCZOS), (m, m))
+    c.paste(after.crop(box).resize((pw, ph), Image.LANCZOS), (m, m + ph + gap))
+    y = m + ph + gap // 2
+    ImageDraw.Draw(c).line([(m, y), (S - m, y)], fill=(215, 215, 215), width=4)
+    return c
+
+
+def build(size):
+    master_f, before_f, longer, crop = SIZES[size]
+    master = clean_specks(np.asarray(Image.open(INUSE / master_f).convert('RGB')))
+    if longer:
+        master, tip = SE.lengthen(master, part_masks(master)[0])
+        print(f'{size}: sleeve +10%, tip resting at {tuple(round(t) for t in tip)}')
+    plain = SE.delabel(master, part_masks(master)[0], size)
+    before = whiten(Image.open(HERE / 'ai' / before_f).convert('RGB').resize((S, S), Image.LANCZOS))
+    jobs = [(name, master) for name in COLOURS] + [('black-plain', plain)]
+    for name, src in jobs:
+        tgt = target(name.replace('-plain', ''))
+        rgb, med = recolour(src, tgt)
+        im = stack(whiten(Image.fromarray(rgb)), before, **crop)
+        a = np.asarray(im)
+        edge_ok = bool((np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]) == 255).all())
+        im.save(HERE / 'build' / f'ba-main-{size}-{name}.png')
+        ref, what = (G2_RESULT, 'approved G2') if name == 'teal' else (tgt, 'target')
+        print(f'  {name:11s} sleeve Lab {np.round(med, 1)}  dE76 {np.linalg.norm(med - ref):4.1f} vs {what}'
+              f'  edges white {edge_ok}')
+
+
+def main_files():
+    """MAIN file -> build image. Mirrors compose.py main(): plain Black S/L and the parent take the
+    no-name black, BKP the named one; Large White stays the white product shot (Amazon rejected
+    its before/after as 'a different product', 2026-11-01), so compose.py owns that file."""
+    files = {}
+    for sz, size in (('S', 'standard'), ('L', 'large')):
+        for code, name in zip('BLK WHT GRY RED ORG YEL GRN TEL BLU PUR PNK'.split(), COLOURS):
+            if (sz, code) == ('L', 'WHT'):
+                continue
+            files[f'KP-NT-{sz}-{code}.MAIN.jpg'] = f'ba-main-{size}-{"black-plain" if code == "BLK" else name}.png'
+        files[f'KP-NT-{sz}-BKP.MAIN.jpg'] = f'ba-main-{size}-black.png'
+    files['KP-NT.MAIN.jpg'] = 'ba-main-large-black-plain.png'
+    return files
+
+
+def install():
+    srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
+    for dst, src in main_files().items():
+        Image.open(HERE / 'build' / src).convert('RGB').save(
+            AMAZON / dst, quality=90, optimize=True, progressive=True, icc_profile=srgb)
+        print(f'{dst:24s} <- {src}')
 
 
 if __name__ == '__main__':
-    main()
+    args = sys.argv[1:]
+    if args == ['--install']:
+        install()
+    else:
+        for size in args or list(SIZES):
+            build(size)
