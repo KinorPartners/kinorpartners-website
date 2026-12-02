@@ -311,7 +311,8 @@ def main():
     qm = dict(q, icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes())
     for sz, size in SIZES.items():
         for code, colour in COLOURS.items():
-            ba(size, 'black-plain' if code == 'BLK' else colour).save(OUT / f'KP-NT-{sz}-{code}.MAIN.jpg', **qm)
+            plain = code == 'BLK' or (sz, code) in {('L', 'GRN')}   # = ba_main.NO_NAME
+            ba(size, f'{colour}-plain' if plain else colour).save(OUT / f'KP-NT-{sz}-{code}.MAIN.jpg', **qm)
             main_image(f'hero-standard-{colour}.jpg', fill=0.94).save(OUT / f'KP-NT-{sz}-{code}.SWCH.jpg', **q)
         # Amazon's image check rejected the Large White before/after as "a different product"
         # (preview 2026-11-01): a white sleeve on white next to a pale dog barely reads. It
