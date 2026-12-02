@@ -15,7 +15,8 @@ side-by-side whole-dog layout and still the only colour in the frame.
             Only the sleeve is recoloured: recolour_main.py's orange "clip" band also caught warm
             fur and left dots of the sleeve colour in the fur of every MAIN it fed.
     Plain   black-plain = black with the clip name painted out (sleeve_edit.delabel), for the
-            no-name Black listings; BKP keeps the example name.
+            no-name Black listings; BKP keeps the example name. NO_NAME lists the colour listings
+            that also show plain clips because Amazon's image check flagged their name.
 
 Replaces the 2026-11-05/06 side-by-side layout, its tip_contact.py grounding and the
 patches/ba-main-*-tails.png overlays (registered on that layout; the crop now cuts the backs).
@@ -42,9 +43,15 @@ S = 2000
 INUSE = REPO / 'tools' / 'notrip-amazon' / 'in-use'
 AMAZON = REPO / 'src' / 'assets' / 'img' / 'notrip-leash' / 'amazon'
 COLOURS = 'black white grey red orange yellow green teal blue purple pink'.split()
+CODES = 'BLK WHT GRY RED ORG YEL GRN TEL BLU PUR PNK'.split()
 PURPLE = (175, 225)                      # PIL hue band of the masters' sleeve
 G2 = np.array([37.0, -34.0, 1.0])        # teal target; partly outside sRGB, so it lands on
 G2_RESULT = np.array([37.8, -29.4, 1.9])  # the approved sleeve median (#016555) - check against this
+
+# Colour MAINs shown with plain clips (name painted out): Amazon search-suppressed KP-NT-L-GRN on
+# 2026-12-02 (18027 / 100581, "main image has text, logo, graphic or watermark") an hour after the
+# v6 MAINs went live; the moulded "BUDDY" is the only text in the frame.
+NO_NAME = {('L', 'GRN')}
 
 SIZES = {
     #            master                        before                     longer  crop
@@ -141,7 +148,9 @@ def build(size):
         print(f'{size}: sleeve +10%, tip resting at {tuple(round(t) for t in tip)}')
     plain = SE.delabel(master, part_masks(master)[0], size)
     before = whiten(Image.open(HERE / 'ai' / before_f).convert('RGB').resize((S, S), Image.LANCZOS))
-    jobs = [(name, master) for name in COLOURS] + [('black-plain', plain)]
+    sz = size[0].upper()
+    extra = [name for code, name in zip(CODES, COLOURS) if (sz, code) in NO_NAME]
+    jobs = [(name, master) for name in COLOURS] + [(f'{n}-plain', plain) for n in ['black', *extra]]
     for name, src in jobs:
         tgt = target(name.replace('-plain', ''))
         rgb, med = recolour(src, tgt)
@@ -160,10 +169,11 @@ def main_files():
     its before/after as 'a different product', 2026-11-01), so compose.py owns that file."""
     files = {}
     for sz, size in (('S', 'standard'), ('L', 'large')):
-        for code, name in zip('BLK WHT GRY RED ORG YEL GRN TEL BLU PUR PNK'.split(), COLOURS):
+        for code, name in zip(CODES, COLOURS):
             if (sz, code) == ('L', 'WHT'):
                 continue
-            files[f'KP-NT-{sz}-{code}.MAIN.jpg'] = f'ba-main-{size}-{"black-plain" if code == "BLK" else name}.png'
+            plain = code == 'BLK' or (sz, code) in NO_NAME
+            files[f'KP-NT-{sz}-{code}.MAIN.jpg'] = f'ba-main-{size}-{name}{"-plain" if plain else ""}.png'
         files[f'KP-NT-{sz}-BKP.MAIN.jpg'] = f'ba-main-{size}-black.png'
     files['KP-NT.MAIN.jpg'] = 'ba-main-large-black-plain.png'
     return files
