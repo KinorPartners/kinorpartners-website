@@ -21,9 +21,10 @@ OUT = HERE.parents[1] / 'src' / 'assets' / 'img' / 'notrip-leash' / 'amazon'
 S = 1000
 COLOURS = {
     'BLK': '#2B2E33', 'WHT': '#ECEBE6', 'GRY': '#6E747C', 'RED': '#C13B2E', 'ORG': '#E2652B',
-    'YEL': '#EDC220', 'GRN': '#5CBE38', 'TEL': '#159C93', 'BLU': '#2E7FD2', 'PUR': '#9A6FCE',
+    'YEL': '#EDC220', 'GRN': '#006A49', 'TEL': '#159C93', 'BLU': '#2E7FD2', 'PUR': '#9A6FCE',
     'PNK': '#E77CA6', 'BKP': '#2B2E33',
 }
+# GRN = E3, the sleeve green of the Green MAINs (ba_main.E3; owner 2026-12-02, was #5CBE38).
 
 
 def swatch(code):
