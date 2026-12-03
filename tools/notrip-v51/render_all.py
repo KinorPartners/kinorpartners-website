@@ -32,9 +32,13 @@ D = math.radians
 
 COLOURS = [
     ('Black', '#2B2E33'), ('White', '#ECEBE6'), ('Grey', '#6E747C'), ('Red', '#C13B2E'),
-    ('Orange', '#E2652B'), ('Yellow', '#EDC220'), ('Green', '#5CBE38'), ('Teal', '#159C93'),
+    ('Orange', '#E2652B'), ('Yellow', '#EDC220'), ('Green', '#5CBE38'), ('Teal', '#00875D'),
     ('Blue', '#2E7FD2'), ('Purple', '#9A6FCE'), ('Pink', '#E77CA6'),
 ]
+# Teal is the DARK green filament (owner 2026-12-02; there is no teal one): #00875D is the render base
+# whose hero sleeve median lands on E3 (#006A49, ba_main.E3_RESULT), the Teal Amazon MAINs' sleeve.
+# The shipped Teal pictures were recoloured from the old #159C93 renders by teal_to_e3.py (geometry.py
+# could not run here), so a full re-render should match them. The page's Teal dot is #006A49.
 CHARCOAL = (58, 62, 68)
 # In pictures the clips are a contrasting colour so they read as separate parts (owner,
 # 2026-10-30): orange, or blue where orange would not stand out against the sleeve.
