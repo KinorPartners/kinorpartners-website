@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One page for one sales call (The Icebox, Dec 2026): every demo and dashboard
+     in the order they are shown. Not linked from the site, not in the sitemap,
+     kept out of search. It holds no passwords, keys or sign-in links: the
+     dashboards ask for a sign-in. -->
+<meta name="robots" content="noindex,nofollow">
+<title>The Icebox demo - Kinor Partners</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<style>
+  :root { --navy:#001f3f; --blue:#0767dd; --ink:#1a1f2e; --text:#3a3f4b; --muted:#6b7280; --line:#e6e9ef; --soft:#f5f8fd; --ice:#59CBE8; --icenavy:#002855; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.5; color: var(--text); background: var(--soft); }
+  a { color: var(--blue); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  header { background: var(--navy); color: #fff; }
+  header .wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; }
+  header img { height: 34px; width: auto; display: block; }
+  header h1 { font-size: 22px; margin: 0; font-weight: 600; flex: 1 1 auto; }
+  header p { margin: 0; font-size: 14px; color: #b9c8dd; }
+  nav.jump { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  nav.jump .wrap { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  nav.jump a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--navy); border: 1px solid var(--line); border-radius: 300px; padding: 6px 14px; background: #fff; }
+  nav.jump a:hover { border-color: var(--blue); color: var(--blue); }
+  main { padding: 28px 0 56px; }
+  h2 { font-size: 20px; color: var(--ink); margin: 0 0 4px; }
+  .step { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--icenavy); color: #fff; font-size: 14px; font-weight: 700; margin-right: 10px; flex: 0 0 auto; }
+  section.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; margin: 0 0 22px; overflow: hidden; scroll-margin-top: 64px; }
+  .card-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .shot { display: block; background: #eef2f6; border-right: 1px solid var(--line); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .body { padding: 22px 24px 24px; }
+  .title { display: flex; align-items: center; margin-bottom: 6px; }
+  .on { font-size: 13px; color: var(--muted); margin: 0 0 12px 38px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 300px; padding: 9px 18px; background: var(--icenavy); color: #fff; }
+  .btn.alt { background: #fff; color: var(--icenavy); border: 1px solid var(--icenavy); }
+  .btn:hover { filter: brightness(1.12); }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .say { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-size: 14.5px; }
+  .say b { color: var(--ink); }
+  code { background: #eef2f6; border-radius: 6px; padding: 1px 6px; font-size: 13.5px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .plain { padding: 22px 24px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; width: 38%; }
+  footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 0 36px; }
+  @media (max-width: 860px) {
+    .card-grid, .two { grid-template-columns: 1fr; }
+    .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="/assets/img/KP_logo_-_white.webp" alt="Kinor Partners" width="136" height="34">
+    <h1>The Icebox: demo guide</h1>
+    <p>Call on Friday, December 11, 2026. Every link opens in a new tab.</p>
+  </div>
+</header>
+
+<nav class="jump" aria-label="On this page">
+  <div class="wrap">
+    <a href="#patch-demo">1. Patch designer</a>
+    <a href="#patch-dashboard">2. Patch dashboard</a>
+    <a href="#shop-demo">3. Product shop</a>
+    <a href="#shop-dashboard">4. Shop dashboard</a>
+    <a href="#before">Before the call</a>
+    <a href="#facts">Account facts</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section class="card" id="patch-demo">
+    <div class="card-grid">
+      <a class="shot" href="https://patchdesign.ai/demo-icebox.html?fresh=1" target="_blank" rel="noopener"><img src="/assets/img/icebox-demo/pd-demo.webp" alt="The patch designer on a page styled like The Icebox's site" width="960" height="600"></a>
+      <div class="body">
+        <div class="title"><span class="step">1</span><h2>Patch designer on their site</h2></div>
+        <p class="on">PatchDesign.AI, latest designer, under The Icebox's name, colors and penguin.</p>
+        <div class="btns">
+          <a class="btn" href="https://patchdesign.ai/demo-icebox.html?fresh=1" target="_blank" rel="noopener">Open with a new design</a>
+          <a class="btn alt" href="https://patchdesign.ai/demo-icebox.html" target="_blank" rel="noopener">Open where I left off</a>
+          <a class="btn alt" href="https://patchdesign.ai/embed?client=mfr-aipromodesign-com-7b21" target="_blank" rel="noopener">Designer alone</a>
+        </div>
+        <ul>
+          <li>Type a request, or press the "Company logo for hats" chip. A design takes about 25 seconds.</li>
+          <li>Ask for a change in plain words, then change type, size and backing on the card.</li>
+          <li>Press Get It Made: the quote form lists only their six patch types and shows no prices.</li>
+          <li>The quote email goes to the account's inbox with the design and production files.</li>
+        </ul>
+        <div class="say"><b>Try:</b> "A penguin wearing a crown with THE ICEBOX arched above it, navy and light blue", then "make the border light blue".</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="patch-dashboard">
+    <div class="card-grid">
+      <a class="shot" href="https://patchdesign.ai/dashboard" target="_blank" rel="noopener"><img src="/assets/img/icebox-demo/pd-dashboard.webp" alt="The manufacturer dashboard for The IceBox Cool Stuff" width="960" height="600"></a>
+      <div class="body">
+        <div class="title"><span class="step">2</span><h2>Their patch dashboard</h2></div>
+        <p class="on">PatchDesign.AI manufacturer dashboard. Asks for a sign-in.</p>
+        <div class="btns">
+          <a class="btn" href="https://patchdesign.ai/dashboard" target="_blank" rel="noopener">Open the dashboard</a>
+          <a class="btn alt" href="https://patchdesign.ai/admin" target="_blank" rel="noopener">Admin (sign in as the account)</a>
+          <a class="btn alt" href="https://patchdesign.ai/integration-spec" target="_blank" rel="noopener">Integration reference</a>
+        </div>
+        <ul>
+          <li><b>Report:</b> views, designs, quotes and recent leads. Set the range to All to show history.</li>
+          <li><b>Settings:</b> plan and usage, patch types, pricing, where quotes go, production files, install code.</li>
+          <li><b>Design Studio:</b> colors, logo, greeting, examples. <b>Brand Guidelines:</b> one private designer link per brand they serve.</li>
+          <li><b>Chat History</b> and <b>API</b> (keys and webhooks).</li>
+        </ul>
+        <div class="say"><b>Sign-in:</b> use the site account that owns this dashboard, or open it from Admin. A dashboard opened from Admin stays signed in for 7 days.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="shop-demo">
+    <div class="card-grid">
+      <a class="shot" href="https://aipromodesign.com/demo-icebox.html" target="_blank" rel="noopener"><img src="/assets/img/icebox-demo/aipd-shop.webp" alt="A shop page styled like The Icebox's site with ten sample products" width="960" height="600"></a>
+      <div class="body">
+        <div class="title"><span class="step">3</span><h2>Product shop with patches</h2></div>
+        <p class="on">AI Promo Design's embedded designer with ten sample products and embroidered patches from PatchDesign.AI.</p>
+        <div class="btns">
+          <a class="btn" href="https://aipromodesign.com/demo-icebox.html" target="_blank" rel="noopener">Open the shop demo</a>
+          <a class="btn alt" href="https://aipromodesign.com/design?client=t_y834agmek973doh38avq080h" target="_blank" rel="noopener">Designer alone</a>
+          <a class="btn alt" href="https://aipromodesign.com/embed" target="_blank" rel="noopener">Setup guide</a>
+        </div>
+        <ul>
+          <li>Ten products: dad hat, foam trucker, surf cap, beanie, hoodie, polo, backpack (embroidered patch) and tee, tote, tumbler (full-color print).</li>
+          <li>Details on a card shows photos by color, specs and care. Design It goes to the designer.</li>
+          <li>In the designer, pick a product, describe the design, and it appears on the product in its patch or print area.</li>
+          <li>Change the product color by swatch, or by asking in the chat.</li>
+        </ul>
+        <div class="say"><b>Try:</b> on the Classic Dad Hat, "A penguin wearing a crown with THE ICEBOX arched above it", then "make the hat black". On the tee, "white tee and add a gold star above the name".</div>
+        <a class="shot" style="border:1px solid #e6e9ef;border-radius:10px;overflow:hidden;margin-top:14px" href="https://aipromodesign.com/design?client=t_y834agmek973doh38avq080h" target="_blank" rel="noopener"><img src="/assets/img/icebox-demo/aipd-designer.webp" alt="The designer open on the Classic Dad Hat with its patch area marked" width="960" height="600" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="shop-dashboard">
+    <div class="card-grid">
+      <a class="shot" href="https://aipromodesign.com/account/embed" target="_blank" rel="noopener"><img src="/assets/img/icebox-demo/aipd-dashboard.webp" alt="The shop dashboard listing ten products with their print areas" width="960" height="600" loading="lazy"></a>
+      <div class="body">
+        <div class="title"><span class="step">4</span><h2>Their shop dashboard</h2></div>
+        <p class="on">AI Promo Design designer dashboard. Asks for a sign-in.</p>
+        <div class="btns">
+          <a class="btn" href="https://aipromodesign.com/account/embed" target="_blank" rel="noopener">Open the dashboard</a>
+          <a class="btn alt" href="https://aipromodesign.com/account/embed#products" target="_blank" rel="noopener">Products</a>
+          <a class="btn alt" href="https://aipromodesign.com/embed/pricing" target="_blank" rel="noopener">Plans</a>
+        </div>
+        <ul>
+          <li>Choose <b>The IceBox Cool Stuff</b> in the shop menu at the top left.</li>
+          <li><b>Products:</b> each product's photo, colors, and the box where a design goes with its real size. Import from Shopify is here.</li>
+          <li><b>Designs:</b> what visitors made. <b>Install:</b> the one-line script. <b>Branding:</b> name, logo, color, assistant.</li>
+          <li><b>Developers:</b> cart hand-off, webhook and API key.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card plain" id="before">
+      <h2>Before the call</h2>
+      <ul>
+        <li>Sign in to both dashboards in the browser you will share, and leave the tabs open.</li>
+        <li>Open the patch designer with "Open with a new design" so no earlier test design shows.</li>
+        <li>Make one design in each demo ahead of time as a fallback, in a second tab.</li>
+        <li>In Outlook, allow pictures from patchdesign.ai so the quote and production-files emails show the design.</li>
+        <li>Every design counts against the demo account's monthly allowance.</li>
+      </ul>
+    </section>
+
+    <section class="card plain" id="facts">
+      <h2>Account facts</h2>
+      <table>
+        <tr><th>Their site</th><td><a href="https://www.iceboxcoolstuff.com/" target="_blank" rel="noopener">iceboxcoolstuff.com</a></td></tr>
+        <tr><th>Patch account</th><td>The IceBox Cool Stuff, Scale plan, trial through January 31, 2027</td></tr>
+        <tr><th>Patch types on</th><td>Embroidered, Printed, PVC 3D, UV Leatherette, UV TPU, UV Acrylic</td></tr>
+        <tr><th>Prices in the designer</th><td>Hidden: quotes go to their reps</td></tr>
+        <tr><th>Brand colors</th><td>Navy <code>#002855</code>, light blue <code>#59CBE8</code></td></tr>
+        <tr><th>Shop products</th><td>10 samples: 7 with an embroidered patch, 3 printed. Names, prices and specs are sample copy.</td></tr>
+        <tr><th>Designer versions</th><td>Patch designer: always-latest SDK. Shop: one-line embed script.</td></tr>
+      </table>
+    </section>
+  </div>
+
+</div>
+</main>
+
+<footer>Prepared by Kinor Partners for a sales call. Not linked from the site.</footer>
+
+</body>
+</html>
