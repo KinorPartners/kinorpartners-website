@@ -28,3 +28,10 @@
     if(links.classList.contains('open') && !links.contains(e.target) && !btn.contains(e.target)) setOpen(false);
   });
 })();
+// Footer year: the build writes it, this keeps it right after New Year
+(function(){
+  var year = new Date().getFullYear();
+  document.querySelectorAll('[data-year]').forEach(function(el){
+    if(year > Number(el.textContent)) el.textContent = year;
+  });
+})();
