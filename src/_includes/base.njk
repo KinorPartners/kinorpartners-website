@@ -6,7 +6,8 @@
 <title>{{ title | safe }}</title>
 <meta name="description" content="{{ description | safe }}">
 <link rel="canonical" href="{{ canonical | safe }}">
-<meta property="og:type" content="website">
+{% if noindex %}<meta name="robots" content="noindex">
+{% endif %}<meta property="og:type" content="website">
 <meta property="og:title" content="{{ title | safe }}">
 <meta property="og:description" content="{{ description | safe }}">
 <meta property="og:url" content="{{ canonical | safe }}">
