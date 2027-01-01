@@ -7,6 +7,7 @@ navActive: "/"
 jsonld:
   - "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://kinorpartners.com/#organization\",\"name\":\"Kinor Partners\",\"url\":\"https://kinorpartners.com/\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://kinorpartners.com/assets/img/icon-512.png\",\"width\":512,\"height\":512},\"description\":\"AI-driven eCommerce and growth agency helping small businesses scale marketing, sales, and Amazon channels with AI.\",\"email\":\"info@kinorpartners.com\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Los Angeles\",\"addressRegion\":\"CA\",\"addressCountry\":\"US\"},\"contactPoint\":{\"@type\":\"ContactPoint\",\"contactType\":\"sales\",\"email\":\"info@kinorpartners.com\",\"url\":\"https://kinorpartners.com/pages/contact/\"},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"@id\":\"https://kinorpartners.com/pages/return-policy/#standard-return-policy\",\"name\":\"Kinor Partners 30-Day Return Policy\",\"url\":\"https://kinorpartners.com/pages/return-policy/\",\"merchantReturnLink\":\"https://kinorpartners.com/pages/return-policy/\",\"applicableCountry\":\"US\",\"returnPolicyCountry\":\"US\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":30,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"inStoreReturnsOffered\":false,\"itemCondition\":\"https://schema.org/NewCondition\",\"refundType\":\"https://schema.org/FullRefund\",\"restockingFee\":0,\"returnFees\":\"https://schema.org/ReturnFeesCustomerResponsibility\",\"customerRemorseReturnFees\":\"https://schema.org/ReturnFeesCustomerResponsibility\",\"customerRemorseReturnLabelSource\":\"https://schema.org/ReturnLabelCustomerResponsibility\",\"itemDefectReturnFees\":\"https://schema.org/FreeReturn\",\"itemDefectReturnLabelSource\":\"https://schema.org/ReturnLabelDownloadAndPrint\"}},{\"@type\":\"WebSite\",\"@id\":\"https://kinorpartners.com/#website\",\"url\":\"https://kinorpartners.com/\",\"name\":\"Kinor Partners\",\"description\":\"Kinor Partners is an AI-driven eCommerce and growth agency. We customize and deploy proven AI solutions to scale your marketing, sales, and Amazon channels.\",\"publisher\":{\"@id\":\"https://kinorpartners.com/#organization\"}},{\"@type\":\"WebPage\",\"@id\":\"https://kinorpartners.com/#webpage\",\"url\":\"https://kinorpartners.com/\",\"name\":\"Kinor Partners\",\"description\":\"Kinor Partners is an AI-driven eCommerce and growth agency. We customize and deploy proven AI solutions to scale your marketing, sales, and Amazon channels.\",\"isPartOf\":{\"@id\":\"https://kinorpartners.com/#website\"},\"about\":{\"@id\":\"https://kinorpartners.com/#organization\"},\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://kinorpartners.com/assets/img/og-cover-v2.png\"}}]}"
 ---
+<div class="home">
 <section class="hero">
   <div class="hero__inner">
     <span class="eyebrow">Small-Business Owners</span>
@@ -56,7 +57,7 @@ jsonld:
   </div>
 </div></section>
 
-<section class="section" style="padding-bottom:40px">
+<section class="section">
   <p style="text-align:center;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:13px;margin:0 0 10px">Proven eCommerce Results</p>
   <p style="text-align:center;color:var(--navy);font-weight:600;font-size:1.1rem;margin:0 0 28px">We run these businesses with AI, and we build for you what already works for us.</p>
   <div class="logo-marquee"><div class="logo-track">
@@ -86,11 +87,8 @@ jsonld:
 >
   <style>
   .modern-challenge-section {
-    padding: 60px 20px;
     max-width: 1200px;
     margin: 0 auto;
-    background: #fdfdfd;
-    border-radius: 16px;
     font-family: inherit;
   }
   .modern-challenge-grid {
@@ -98,15 +96,16 @@ jsonld:
     flex-wrap: wrap;
     gap: 30px;
     justify-content: center;
-    margin-top: 50px;
+    margin-top: 32px;
   }
   .modern-challenge-item {
     flex: 1 1 300px;
     max-width: 360px;
     text-align: center;
-    padding: 40px 30px;
+    padding: 0 0 30px;
     background: #fff;
     border-radius: 16px;
+    overflow: hidden;
     box-shadow: 0 4px 20px rgba(0,0,0,0.04);
     transition: all 0.3s ease;
     display: flex;
@@ -119,19 +118,18 @@ jsonld:
     box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     border-color: #007bff;
   }
-  .icon-wrapper {
-    width: 80px;
-    height: 80px;
-    background: #f0f7ff;
-    color: #007bff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 20px;
-    margin-bottom: 25px;
+  /* full-bleed photo on top of each card */
+  .growth-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 24px;
   }
   .modern-challenge-item h3 { 
-    margin-bottom: 15px; 
+    margin: 0 0 12px; 
+    padding: 0 26px; 
     font-size: 1.35rem; 
     color: #111; 
     font-weight: 700;
@@ -142,43 +140,38 @@ jsonld:
     line-height: 1.6; 
     color: #555; 
     margin: 0;
+    padding: 0 26px;
   }
   .highlight-text {
     color: #007bff;
     font-weight: 600;
   }
-  /* Mobile tweak */
   @media (max-width: 767px) {
-    .modern-challenge-section { padding: 40px 15px; }
-    .modern-challenge-item { padding: 30px 20px; }
+    .modern-challenge-grid { gap: 20px; margin-top: 24px; }
+    .modern-challenge-item { padding-bottom: 24px; }
+    .modern-challenge-item h3, .modern-challenge-item p { padding: 0 20px; }
   }
 </style>
 
 <div class="modern-challenge-section">
-  <h2 style="text-align: center; font-size: 2.4rem; font-weight: 800; color: #111; margin-bottom: 15px;">The Growth Gap</h2>
+  <h2 style="text-align: center; font-size: 2.4rem; font-weight: 800; color: #111; margin: 0 0 12px;">The Growth Gap</h2>
   <p style="text-align: center; max-width: 750px; margin: 0 auto; color: #666; font-size: 1.32rem;">Why most small businesses fail to capture the potential with AI across marketing, sales, and Ecommerce.</p>
   
   <div class="modern-challenge-grid">
     <div class="modern-challenge-item">
-      <div class="icon-wrapper">
-        <i data-lucide="flame" style="width: 40px; height: 40px;"></i>
-      </div>
+      <img class="growth-photo" src="/assets/img/growth-gap-shop-counter.webp" alt="Shop owner ringing up a customer at the counter" width="720" height="432" decoding="async" loading="lazy">
       <h3>Urgent Fires vs. Strategic Growth</h3>
       <p>Small teams are often buried in <span class="highlight-text">"burning" operational issues</span>—returns, defects, and daily fires. This urgency crowds out the <em>important</em> work of building a new Amazon sales channel, leaving future growth on permanent standby.</p>
     </div>
 
     <div class="modern-challenge-item">
-      <div class="icon-wrapper">
-        <i data-lucide="users-2" style="width: 40px; height: 40px;"></i>
-      </div>
+      <img class="growth-photo" src="/assets/img/growth-gap-specialists.webp" alt="Two specialists working over a detailed technical drawing" width="720" height="432" decoding="async" loading="lazy">
       <h3>The Disqualifying Start-Up Cost</h3>
       <p>Building internal expertise is slow and risky; hiring top-tier specialists is prohibitively expensive. For many, the <span class="highlight-text">upfront investment</span> required to "do it right" kills the business case before the first listing even goes live.</p>
     </div>
 
     <div class="modern-challenge-item">
-      <div class="icon-wrapper">
-        <i data-lucide="shield-alert" style="width: 40px; height: 40px;"></i>
-      </div>
+      <img class="growth-photo" src="/assets/img/growth-gap-inventory-check.webp" alt="Hands holding a clipboard beside paperwork and shelves of stock boxes" width="550" height="330" decoding="async" loading="lazy">
       <h3>Perceived Risk & Logistics Maze</h3>
       <p>Experimenting with AI takes time and missteps may lead to unintended downsides. Amazon's ecosystem is <span class="highlight-text">a logistical labyrinth</span>. Without expert hand-holding, the fear of account suspensions, lost inventory, and wasted ad spend makes the channel feel too risky to touch.</p>
     </div>
@@ -195,7 +188,7 @@ jsonld:
   class="spacing-style color-scheme-1"
     style="padding-block-start: 0px; padding-block-end: 0px;"
 >
-  <h2 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem; font-weight: 800; color: #111;">Our Service Plans</h2>
+  <h2 style="text-align: center; margin: 0; font-size: 2.5rem; font-weight: 800; color: #111;">Our Service Plans</h2>
 
 <style>
   /* 4 equal columns. The old flex/max-width:280px layout needed 1180px for
@@ -204,7 +197,7 @@ jsonld:
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    padding: 40px 10px;
+    padding: 32px 0 0;
     font-family: inherit;
   }
   .pricing-card {
@@ -217,7 +210,7 @@ jsonld:
     flex-direction: column;
     transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
     position: relative;
-    margin: 10px 0;
+    margin: 0;
   }
   @media (max-width: 1024px) {
     .pricing-wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -281,7 +274,7 @@ jsonld:
   .more-info-link:hover { text-decoration: underline; }
 
   @media (max-width: 768px) {
-    .pricing-card.featured { transform: scale(1); margin: 20px 0; }
+    .pricing-card.featured { transform: scale(1); }
   }
 </style>
 
@@ -359,7 +352,6 @@ jsonld:
 >
   <style>
   .comparison-section {
-    padding: 60px 20px;
     max-width: 1100px;
     margin: 0 auto;
     overflow-x: auto;
@@ -403,7 +395,6 @@ jsonld:
   .col-highlight { background-color: rgba(0, 123, 255, 0.03); }
 
   @media (max-width: 600px) {
-    .comparison-section { padding: 40px 12px; }
     .comparison-table { font-size: 0.9rem; }
     .comparison-table th, .comparison-table td { padding: 10px 8px; }
     .comparison-table th { font-size: 0.75rem; letter-spacing: 0; }
@@ -411,7 +402,7 @@ jsonld:
 </style>
 
 <div class="comparison-section">
-  <h2 style="text-align: center; margin-bottom: 40px;">Compare Features</h2>
+  <h2 style="text-align: center; margin: 0 0 24px;">Compare Features</h2>
   <table class="comparison-table">
     <thead>
       <tr>
@@ -482,14 +473,14 @@ jsonld:
 >
   <div class="impact-case-study-section" style="
     background-color: #f9f9f9; 
-    padding: 60px 20px; 
-    margin: 40px 0; 
+    padding: 48px 20px; 
+    margin: 0; 
     border-radius: 8px; 
     text-align: center;
     border: 1px solid #eee;
 ">
   <div style="max-width: 800px; margin: 0 auto;">
-    <h2 style="font-family: inherit; font-size: 2.5rem; margin-bottom: 15px; color: #121212;">
+    <h2 style="font-family: inherit; font-size: 2.5rem; line-height: 1.2; margin: 0 0 15px; color: #121212;">
       From Potential to Profit: See Our Impact
     </h2>
     <p style="font-size: 1.2rem; line-height: 1.6; color: #444; margin-bottom: 30px;">
@@ -533,3 +524,4 @@ jsonld:
   <blockquote style="font-size:1.5rem;line-height:1.5;font-weight:600;color:var(--ink);margin:0 0 14px;border:0">"Success in eCommerce isn't a single event; it's a flywheel. Once you gain momentum in the digital space, the edge becomes permanent."</blockquote>
   <cite style="color:var(--muted);font-style:normal;font-weight:600">- Jim Collins, author of "Good to Great"</cite>
 </div></section>
+</div>
