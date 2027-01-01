@@ -147,6 +147,18 @@ main{display:block}
 .card ul{margin:14px 0 0;padding-left:18px}
 .card li{margin:.3em 0}
 
+/* Homepage rhythm: one even gap between sections. Each section brings half of
+   it, tinted bands bring all of it, and the blocks inside add none of their
+   own. Scoped to .home, so .section on other pages is unchanged. */
+.home{--gap:56px}
+.home>.section{padding-top:calc(var(--gap)/2);padding-bottom:calc(var(--gap)/2)}
+.home>.section--soft>.section{padding-top:var(--gap);padding-bottom:var(--gap)}
+.home>.section--soft+.section{padding-top:var(--gap)}
+.home>.section:has(+ .section--soft){padding-bottom:var(--gap)}
+.home .section__head{margin-bottom:32px}
+main:has(> .home)+.site-footer{margin-top:0}
+@media(max-width:600px){.home{--gap:40px}.home .section__head{margin-bottom:24px}}
+
 /* client logo marquee (auto-scrolling) */
 .logo-marquee{overflow:hidden;position:relative;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
@@ -194,6 +206,33 @@ main{display:block}
 .page-head .crumbs{font-size:13.5px;color:var(--muted);margin-bottom:10px}
 .page-head .crumbs a{color:var(--muted)}
 .page-head h1{margin:0;font-size:2rem;color:var(--ink);font-weight:800}
+
+/* ---------- Services page ---------- */
+.solutions-banner{color:#fff;padding:22px 24px 30px;
+  background:#0b1f3a url(/assets/img/services-banner-art.webp) right center/auto 100% no-repeat}
+/* same left edge as the logo and .kp-container (--wrap less 2x24px gutter) */
+.solutions-banner__inner{max-width:calc(var(--wrap) - 48px);margin:0 auto}
+.solutions-banner .crumbs{font-size:13.5px;color:#a9bddb;margin-bottom:12px}
+.solutions-banner .crumbs a{color:#a9bddb}
+.solutions-banner__line{margin:0;font-size:3.1rem;line-height:1.06;font-weight:900;letter-spacing:-.01em}
+.solutions-banner__line span{display:block;color:#62a4fa}
+.kp-container.services-intro{padding-top:32px;padding-bottom:0}
+.services-intro h1{margin:0 0 10px;font-size:2rem;line-height:1.2;color:var(--ink);font-weight:800}
+.services-caps{margin-top:48px}
+.services-caps>.section{padding-top:56px;padding-bottom:56px}
+.services-caps .section__head{margin-bottom:32px}
+main:has(> .services-cta)+.site-footer{margin-top:40px}
+@media(max-width:600px){
+  .solutions-banner{padding:6px 18px 22px;background-position:right -70px center}
+  .solutions-banner .crumbs{margin-bottom:2px}
+  .solutions-banner .crumbs a{display:inline-block;padding:10px 0}
+  .solutions-banner__line{font-size:2.05rem}
+  .kp-container.services-intro{padding-top:24px}
+  .services-intro h1{font-size:1.6rem}
+  .services-caps{margin-top:36px}
+  .services-caps>.section{padding-top:40px;padding-bottom:40px}
+  .services-caps .section__head{margin-bottom:24px}
+}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy);color:#c6d3e6;margin-top:80px;padding:56px 24px 28px}
