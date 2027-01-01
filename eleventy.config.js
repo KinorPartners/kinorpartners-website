@@ -5,6 +5,10 @@
 // are copied through verbatim and only the .njk layout is rendered. Front
 // matter and layouts still work.
 module.exports = function (eleventyConfig) {
+  // Footer year. nav.js moves it on in the browser if the year turns before
+  // the next deploy.
+  eleventyConfig.addGlobalData("buildYear", () => new Date().getFullYear());
+
   for (const file of [
     "src/assets",
     "src/CNAME",
